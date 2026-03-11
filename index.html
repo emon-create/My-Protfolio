@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSE Engineer Portfolio</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <div id="cursor"></div>
+    <div id="cursor-ring"></div>
+    <div class="grid-deco"></div>
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- NAV -->
+    <nav>
+        <a href="#" class="logo">Protfolio</a>
+        <ul>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+        <canvas id="hero-canvas"></canvas>
+        <div class="hero-content">
+            <div class="hero-tag"></div>
+            <h1 id="name-heading">Md. Emon Khan</h1>
+            <p class="hero-desc">
+                Full-Stack Developer & <span>Software Engineer</span><br>
+                Building scalable systems · Crafting seamless experiences
+            </p>
+            <div class="hero-btns">
+                <a href="#projects" class="btn-primary">View Projects</a>
+                <a href="#contact" class="btn-secondary">Get In Touch</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-num" id="cnt-skills">0</div>
+                    <div class="stat-label">Technologies</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num" id="cnt-projects">0</div>
+                    <div class="stat-label">Projects</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num" id="cnt-years">0</div>
+                    <div class="stat-label">Years Coding</div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-ind">SCROLL</div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+        <div class="section-header reveal">
+            <div class="section-tag">Expertise</div>
+            <h2>Technical <br>Skills</h2>
+        </div>
+        <div class="skills-grid">
+            <!-- filled by JS -->
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+        <div class="section-header reveal">
+            <div class="section-tag">Portfolio</div>
+            <h2>Selected<br>Projects</h2>
+        </div>
+        <div class="projects-grid" id="projects-grid">
+            <!-- filled by JS -->
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="about-visual reveal">
+            <canvas id="about-canvas"></canvas>
+        </div>
+        <div class="about-text reveal">
+            <div class="section-tag">About Me</div>
+            <h2>Passionate<br>Engineer</h2>
+            <p>
+                Currently pursuing <span>Computer Science & Engineering</span>, I build robust software with a deep
+                understanding of algorithms, data structures, and system design.
+            </p>
+            <p>
+                From low-level <span>C/C++</span> systems to full-stack web applications with <span>Django &
+                    JavaScript</span>, I thrive at every layer of the stack.
+            </p>
+            <p>
+                I'm passionate about clean code, performance optimization, and creating tools that make a real impact.
+            </p>
+            <div class="about-chips">
+                <div class="chip">Problem Solving</div>
+                <div class="chip">System Design</div>
+                <div class="chip">Open Source</div>
+                <div class="chip">Full-Stack Dev</div>
+                <div class="chip">Data Structures</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="section-tag reveal" style="justify-content:center">Contact</div>
+        <h2 class="reveal">Let's Build<br>Something Great</h2>
+        <p class="reveal">Open to internships, collaborations, and interesting engineering challenges. Let's connect.
+        </p>
+        <div class="contact-links reveal">
+            <a href="mailto:emonku57@gmail.com" class="contact-link">✉ Email</a>
+            <a href="https://github.com/emon-create" class="contact-link" target="_blank">⌥ GitHub</a>
+            <a href="https://www.linkedin.com/in/md-emon-khan-202612266/" class="contact-link" target="_blank">in
+                LinkedIn</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2025 · Built with passion</p>
+        <p>CSE Engineer · Bangladesh</p>
+    </footer>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal">
+            <h3>Add New Project</h3>
+            <p class="modal-sub">// Showcase your work to the world</p>
+            <div class="form-group">
+                <label>Project Title</label>
+                <input type="text" id="p-title" placeholder="e.g. AI Chat Application">
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea id="p-desc" placeholder="Brief description of what the project does..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>Technologies (comma separated)</label>
+                <input type="text" id="p-tags" placeholder="e.g. Python, Django, MySQL">
+            </div>
+            <div class="form-group">
+                <label>GitHub URL</label>
+                <input type="url" id="p-github" placeholder="https://github.com/...">
+            </div>
+            <div class="form-group">
+                <label>Live Demo URL (optional)</label>
+                <input type="url" id="p-live" placeholder="https://...">
+            </div>
+            <div class="modal-actions">
+                <button class="modal-close" id="modal-close">Cancel</button>
+                <button class="modal-submit" id="modal-submit">Add Project →</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./index.js"></script>
+</body>
+
+</html>
